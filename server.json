@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.usereelcut/reelcut",
+  "title": "ReelCut for Mac",
+  "description": "MCP server inside ReelCut for Mac, a paid, closed-source reel editor. Runs once you buy and sign in.",
+  "version": "0.3.35",
+  "websiteUrl": "https://usereelcut.com/video-editing-mcp",
+  "repository": {
+    "url": "https://github.com/usereelcut/reelcut-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://usereelcut.com/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ]
+}
