@@ -8,9 +8,11 @@ The server is the program at `/Applications/ReelCut.app/Contents/MacOS/reelcut-m
 
 ## What it is
 
-ReelCut is a Mac editor for Reels, TikToks and Shorts. Your own Claude or ChatGPT edits in it through a local MCP server: cuts, captions, 138 built-in skills, sound and music, rendered on your Mac.
+ReelCut is a Mac editor for Reels, TikToks and Shorts. Your own Claude or ChatGPT edits in it through a local MCP server: cuts, captions, 226 built-in skills, sound and music, rendered on your Mac.
 
-The server gives Claude Code, Claude Desktop or Codex 30 tools that read and change one edit plan: the transcript with word timings, the cut, captions, skills, sound, stills to look at, and the export, with no ReelCut window open. Open ReelCut and the same edit plays in a live preview, on a timeline you can change by hand.
+The server gives Claude Code, Claude Desktop or Codex 31 tools that read and change one edit plan: the transcript with word timings, the cut, captions, skills, sound, stills to look at, and the export, with no ReelCut window open. Open ReelCut and the same edit plays in a live preview, on a timeline you can change by hand.
+
+The built-in skills are ready-made animations: your AI adds one by name, with your words in it, instead of writing it as code. 44 of them are showpieces that play like film shots: a stadium that spells your number with its cards, a banknote that burns, a title pressed out of clay. Most of those are real 3D, lit and drawn on your Mac. Watch [all 226](https://usereelcut.com/skills), or [the 44 big ones](https://usereelcut.com/skills/3d-animations).
 
 ![ReelCut's edit screen: a 14-second vertical reel of a woman in a cream sweater with a stat counting up to $9 (at $5 in this frame), and under it the timeline with rows for motion, text, video, voice, effects and music](docs/app-timeline-light.webp)
 
@@ -22,7 +24,7 @@ The server gives Claude Code, Claude Desktop or Codex 30 tools that read and cha
 - ReelCut for Mac, bought on [usereelcut.com](https://usereelcut.com/pricing) and installed in Applications (the commands below assume `/Applications/ReelCut.app`).
 - Which plan each app needs: Claude Desktop works on any Claude plan, Claude Code needs Claude Pro or higher, and Codex needs ChatGPT Plus or higher. Your AI runs on your own plan, and what it uses counts against that plan.
 
-**Price.** ReelCut for Mac is a lifetime licence: one payment, yours for life, with every update. The MCP server comes with it. Editing through the tools uses no ReelCut credits. Credits only pay for cloud extras you choose (such as cloud transcription, research, AI voices and music made to order), and each one gives its price before it runs. The current price is on [usereelcut.com/pricing](https://usereelcut.com/pricing).
+**Price.** ReelCut for Mac is a lifetime licence: one payment, yours for life, with every update. The MCP server comes with it. A ReelCut plan also includes the app, while the plan lasts. Editing through the tools uses no ReelCut credits. Credits only pay for cloud extras you choose (such as cloud transcription, research, AI voices and music made to order), and each one gives its price before it runs. The current price is on [usereelcut.com/pricing](https://usereelcut.com/pricing).
 
 ## Connect it
 
@@ -108,18 +110,18 @@ The example from the set-up page:
 
 ## Tools
 
-The server lists 30 tools, grouped here by what they do. Ten of them only read, and are marked read-only in the tool list (MCP's `readOnlyHint`); the rest can make changes. `post` always shows the post first and waits for your yes.
+In ReelCut for Mac 0.3.42 (24 December 2026) the server lists 31 tools, grouped here by what they do. Ten of them only read, and are marked read-only in the tool list (MCP's `readOnlyHint`); the rest can make changes. `post` always shows the post first and waits for your yes.
 
-Each line is the server's own tool description, as your AI reads it, so "the creator" means you.
+Each line comes from the server's own tool description, the one your AI reads, shortened in places. "The creator" in it means you.
 
 ### Bring in and read
 
 | Tool | Read-only | What it does |
 |---|---|---|
-| `import_video` |  | Import videos from this Mac as one project (several clips, one reel), or add clips to one. |
+| `import_video` |  | Import videos from this Mac as one project (several clips, one reel), or add clips to one. Also takes a YouTube link: the creator's own video, or one they're allowed to clip. |
 | `list_projects` | yes | The creator's projects: id, clips and length, import status, current plan. |
-| `organize` |  | Folders: move videos (ids or names) into one (made if new) or out; rename or delete one (videos stay). |
-| `get_transcript` | yes | A line per sentence, `[first–last] start–end text` (update_plan's word numbers), marked by how it was said |
+| `organize` |  | Folders: move videos (ids or names) into one (made if new) or out; rename or delete one (videos stay). No folder: rename a video, or delete videos (on the creator's yes). |
+| `get_transcript` | yes | A line per sentence, `[first–last] start–end text` (update_plan's word numbers), marked by how it was said. |
 | `get_plan` | yes | A reel's edit: segments and words, title, captions, look, overlays, sound, platform, post caption, warnings, a retention check, who changed it last. |
 
 ### Cut and style
@@ -134,7 +136,7 @@ Each line is the server's own tool description, as your AI reads it, so "the cre
 
 | Tool | Read-only | What it does |
 |---|---|---|
-| `create_reels` |  | Clipping: several reels from one long video, each with its own title, hook text and segments |
+| `create_reels` |  | Clipping: several reels from one long video, each with its own title, hook text and segments. |
 | `list_reels` | yes | A project's reels: number, title, length, hook, version. |
 | `delete_reel` |  | Delete one reel (not reel 1); footage and other reels stay. |
 | `make_hook_variants` |  | Hook tests for Instagram trial reels: 2–3 openings of the same reel, each its own reel sharing the rest. |
@@ -144,13 +146,14 @@ Each line is the server's own tool description, as your AI reads it, so "the cre
 | Tool | Read-only | What it does |
 |---|---|---|
 | `add_overlay` |  | Over the video, tied to a word to follow the edit: a counting stat, lower third, text card, image (logo, screenshot); hand-drawn marks, labels, keywords, emoji, stickers, an outline. |
-| `add_scene` |  | Motion design for the moments that matter (kinetic type, mockups, charts, maps, collage, captions), timed to words. A built-in skill or saved one first, by name |
+| `add_scene` |  | Motion design for the moments that matter (kinetic type, mockups, charts, maps, collage, captions), timed to words. A built-in skill or saved one first, by name. |
+| `add_broll` |  | B-roll: a clip over what's said, voice on. From the creator's own clips (free), a link or a file, or a search of TikTok and Instagram (1 credit, price first). Several at once; by id, swap or remove. |
 
 ### Sound and voice
 
 | Tool | Read-only | What it does |
 |---|---|---|
-| `add_sound` |  | An effect from ReelCut's library (`sound`, claim-free), its music (`music`), a trending bed (`bed`), music made to order (`compose`), an effect composed in code (`effect`) or by AI (`sfx`), or their own file (`path`, with the rights). |
+| `add_sound` |  | ReelCut's effects (`sound`, claim-free) and music (`music`), the real song (`song`), a trending bed (`bed`), music made to order (`compose`), an effect in code (`effect`) or by AI (`sfx`), or their own file (`path`, with rights). An effect on a `word` lands as said and follows the edit; a build-up peaks there. |
 | `my_voice` |  | The creator's voice (add_sound say) and AI clone, only ever theirs, and made-up characters. |
 
 ### Look at it
@@ -176,11 +179,11 @@ Each line is the server's own tool description, as your AI reads it, so "the cre
 | Tool | Read-only | What it does |
 |---|---|---|
 | `find_outliers` | yes | niche: videos far above account size; view hooks or creators. query: reels on a topic now, linked to offer their version. platform alone: trending now, free. |
-| `trending_sounds` | yes | TikTok's trending sounds now: title, artist, uses, vibe, bpm, commercial-music flag, link, bed id. |
+| `trending_sounds` | yes | Trending on TikTok and Instagram now: uses, vibe, bpm, business-safe, the id for `add_sound` `song` (the real song); a bed: an original in its vibe. |
 | `read_post` | yes | Read up to 5 public Instagram, TikTok, YouTube or X posts (views vs their median, opening, caption, sound, transcript), or a product page or site (facts, brand kit). |
 | `watchlist` |  | Creators followed for ideas: list (default), add, remove, breakouts (recent posts far above their median), scout (an account's best posts vs the rest; 1 credit), similar (same niche and size, breaking out too). |
 | `library` |  | Ideas, scripts, saved posts: list (default), get, save (no id: new), remove, score (a script's check before filming), start_project (for its footage), plan (item or project id on a date), calendar (date's month, open days). |
-| `brain` |  | What ReelCut knows about the creator, on their Mac |
+| `brain` |  | What ReelCut knows about the creator, on their Mac. |
 
 ## What else the server exposes
 
