@@ -110,7 +110,7 @@ The example from the set-up page:
 
 ## Tools
 
-In ReelCut for Mac 0.3.44 (25 December 2026) the server lists 31 tools, grouped here by what they do. Ten of them only read, and are marked read-only in the tool list (MCP's `readOnlyHint`); the rest can make changes. `post` always shows the post first and waits for your yes.
+In ReelCut for Mac 0.3.45 (26 December 2026) the server lists 31 tools, grouped here by what they do. Ten of them only read, and are marked read-only in the tool list (MCP's `readOnlyHint`); the rest can make changes. `post` always shows the post first and waits for your yes.
 
 Each line comes from the server's own tool description, the one your AI reads, shortened in places. "The creator" in it means you.
 

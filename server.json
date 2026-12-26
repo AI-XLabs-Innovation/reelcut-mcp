@@ -3,7 +3,7 @@
   "name": "com.usereelcut/reelcut",
   "title": "ReelCut for Mac",
   "description": "MCP server inside ReelCut for Mac, a paid, closed-source reel editor. Runs once you buy and sign in.",
-  "version": "0.3.44",
+  "version": "0.3.45",
   "websiteUrl": "https://usereelcut.com/video-editing-mcp",
   "repository": {
     "url": "https://github.com/AI-XLabs-Innovation/reelcut-mcp",
